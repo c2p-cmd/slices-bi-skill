@@ -1,0 +1,9 @@
+{
+  "name": "slices-bi",
+  "version": "1.0.0",
+  "description": "Create, reach and release VMs and bare metal machines on the SLICES research infrastructure with the slices bi command line tool",
+  "author": { "name": "c2p-cmd", "email": "sharandt19@live.com" },
+  "repository": "https://github.com/c2p-cmd/slices-bi-skill",
+  "license": "MIT",
+  "keywords": ["slices", "slices-ri", "cloud-init", "gpu", "bare-metal"]
+}

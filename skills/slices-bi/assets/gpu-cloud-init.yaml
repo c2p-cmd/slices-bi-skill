@@ -1,0 +1,45 @@
+#cloud-config
+# SLICES bare metal GPU machine, Ubuntu 24.04: NVIDIA driver, Docker, NVIDIA container toolkit.
+# Log: /var/log/gpu-setup.log. Finished when /var/lib/gpu-setup.done exists.
+write_files:
+  - path: /etc/modprobe.d/blacklist-nouveau.conf
+    content: |
+      blacklist nouveau
+      options nouveau modeset=0
+  - path: /usr/local/sbin/gpu-setup.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      set -euxo pipefail
+      export DEBIAN_FRONTEND=noninteractive
+
+      curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey \
+        | gpg --batch --yes --dearmor -o /usr/share/keyrings/nvidia-container-toolkit.gpg
+      echo "deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit.gpg] https://nvidia.github.io/libnvidia-container/stable/deb/amd64 /" \
+        > /etc/apt/sources.list.d/nvidia-container-toolkit.list
+      apt-get update
+
+      # "-open" is for recent cards (RTX 50, RTX PRO Blackwell).
+      # GTX 980 and GTX 1080: use nvidia-headless-580-server instead.
+      apt-get install -y docker.io docker-compose-v2 nvidia-container-toolkit "linux-headers-$(uname -r)" \
+        nvidia-headless-580-server-open nvidia-utils-580-server
+
+      nvidia-ctk runtime configure --runtime=docker
+      systemctl restart docker
+      update-initramfs -u
+
+      # Switch from nouveau to the NVIDIA driver. Stops here if the GPU does not work.
+      modprobe -r nouveau || true
+      modprobe nvidia
+      nvidia-smi
+
+      # Let the login users run docker without sudo
+      for home in /home/* /users/*; do  # SLICES bare metal has its users in /users
+        usermod -aG docker "$(basename "$home")" || true
+      done
+
+      # Add your own steps here, for example docker run or a model download
+
+      touch /var/lib/gpu-setup.done
+runcmd:
+  - /usr/local/sbin/gpu-setup.sh > /var/log/gpu-setup.log 2>&1

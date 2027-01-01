@@ -1,0 +1,12 @@
+{
+  "name": "slices-bi-skill",
+  "description": "Claude Code plugin for the SLICES Basic Infrastructure CLI",
+  "owner": { "name": "c2p-cmd", "email": "sharandt19@live.com" },
+  "plugins": [
+    {
+      "name": "slices-bi",
+      "source": "./",
+      "description": "Manage VMs and bare metal machines on SLICES with the slices bi CLI"
+    }
+  ]
+}
