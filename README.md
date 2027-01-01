@@ -1,6 +1,6 @@
 # slices-bi
 
-[![skills.sh](https://skills.sh/b/c2p-cmd/slices-bi-skill)](https://skills.sh/c2p-cmd/slices-bi-skill)
+[![skills.sh](https://img.shields.io/badge/skills.sh-slices--bi-black)](https://skills.sh/c2p-cmd/slices-bi-skill)
 
 A skill and Claude Code plugin that teaches Claude to use `slices bi`, the command line tool for
 the Basic Infrastructure of [SLICES](https://www.slices-ri.eu/). With it, Claude can create, reach,
