@@ -1,5 +1,7 @@
 # slices-bi
 
+[![skills.sh](https://skills.sh/b/c2p-cmd/slices-bi-skill)](https://skills.sh/c2p-cmd/slices-bi-skill)
+
 A skill and Claude Code plugin that teaches Claude to use `slices bi`, the command line tool for
 the Basic Infrastructure of [SLICES](https://www.slices-ri.eu/). With it, Claude can create, reach,
 extend and release VMs and bare metal machines, including GPU servers, and set them up with
@@ -23,13 +25,21 @@ As a plugin, inside Claude Code:
 /plugin install slices-bi@slices-bi-skill
 ```
 
-As a plain skill:
+As a plain skill, with [skills.sh](https://skills.sh/c2p-cmd/slices-bi-skill) (add `-g` to install it for all projects):
+
+```bash
+npx skills add c2p-cmd/slices-bi-skill
+```
+
+Or copy it by hand:
 
 ```bash
 git clone https://github.com/c2p-cmd/slices-bi-skill
 mkdir -p ~/.claude/skills
 cp -r slices-bi-skill/skills/slices-bi ~/.claude/skills/
 ```
+
+Choose either the plugin or the plain skill, not both, or Claude will see the skill twice.
 
 ## Use
 
